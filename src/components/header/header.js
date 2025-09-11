@@ -8,19 +8,18 @@ export class Header extends DivComponent {
   }
 
   render() {
-    this.el.innerHTML = ""
     this.el.classList.add("header")
     this.el.innerHTML = `
       <div class="logo">
         <img src="../../../static/images/logo.svg" alt="Logo">
       </div>
       <div class="menu">
-        <a class="menu__item" href="#/">
-          <img src="../../../static/images/search.svg" alt="search">
+        <a class="menu__item" href="#">
+          <img src="/static/images/search.svg" alt="search">
           Search
         </a>
-        <a class="menu__item" href="#/">
-          <img src="../../../static/images/favorites.svg" alt="favorites">
+        <a class="menu__item" href="#favorites">
+          <img src="/static/images/favorites.svg" alt="favorites">
           Favorites
           <div class="menu__counter">
             ${this.appState.favorites.length}
