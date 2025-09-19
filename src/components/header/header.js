@@ -10,9 +10,9 @@ export class Header extends DivComponent {
   render() {
     this.el.classList.add("header")
     this.el.innerHTML = `
-      <div class="logo">
-        <img src="../../../static/images/logo.svg" alt="Logo">
-      </div>
+      <a class="logo" href="#">
+        <img src="/static/images/logo.svg" alt="Logo">
+      </a>
       <div class="menu">
         <a class="menu__item" href="#">
           <img src="/static/images/search.svg" alt="search">

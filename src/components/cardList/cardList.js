@@ -1,4 +1,5 @@
 import { DivComponent } from "../../common/div-component"
+import { Card } from "../card/card"
 import "./cardList.css"
 
 export class CardList extends DivComponent {
@@ -16,10 +17,21 @@ export class CardList extends DivComponent {
     }
 
     this.el.innerHTML = `
-      <div class="cardList__wrapper">
-        Found ${this.parentState.list?.length || 0} results
-      </div>
+        <h3>Found ${this.parentState.numFound || 0} results</h3>
+        <div class="cards__wrapper"></div>
       `
+
+    this.parentState.list.forEach((card) => {
+      const isFavorite = this.appState.favorites.find(
+        (book) => book.key === card.key
+      )
+      this.el
+        .querySelector(".cards__wrapper")
+        .appendChild(
+          new Card(card, this.appState, isFavorite ? "favorite" : "").render()
+        )
+    })
+
     return this.el
   }
 }
